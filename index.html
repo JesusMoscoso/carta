@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nuestra Historia ❤️</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+      }
+      body {
+        background: linear-gradient(180deg, #ffe6f0, #fff);
+        color: #333;
+        overflow-x: hidden;
+      }
+      header {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+      }
+      header h1 {
+        font-family: "Great Vibes", cursive;
+        font-size: 4rem;
+        color: #e60073;
+      }
+      header p {
+        max-width: 600px;
+        font-size: 1.1rem;
+        margin-top: 15px;
+      }
+      .btn {
+        margin-top: 25px;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 25px;
+        background: #e60073;
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .btn:hover {
+        transform: scale(1.05);
+        background: #ff4da6;
+      }
+      section {
+        padding: 80px 20px;
+        max-width: 1000px;
+        margin: auto;
+      }
+      .title {
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 40px;
+        color: #e60073;
+      }
+      .timeline {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+      .card {
+        background: white;
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+      }
+      .card h3 {
+        color: #e60073;
+        margin-bottom: 10px;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+      }
+      .gallery div {
+        height: 200px;
+        background: #ffd6e8;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        color: #e60073;
+      }
+      .letter {
+        background: white;
+        padding: 40px;
+        border-radius: 25px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+      .letter p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+      }
+      footer {
+        text-align: center;
+        padding: 40px;
+        color: #999;
+      }
+      .hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .heart {
+        position: absolute;
+        color: #ff4da6;
+        font-size: 20px;
+        animation: float 6s linear infinite;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(100vh);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-10vh);
+          opacity: 0;
+        }
+      }
+      @media (max-width: 768px) {
+        .timeline {
+          grid-template-columns: 1fr;
+        }
+        header h1 {
+          font-size: 3rem;
+        }
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 12px;
+      }
+
+      .gallery div {
+        height: 180px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+      }
+
+      .gallery img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: 0.4s;
+      }
+
+      .gallery img:hover {
+        transform: scale(1.08);
+      }
+      .gallery div{
+  background: linear-gradient(135deg,#ffd6e8,#ffe6f0);
+}
+
+      /* MODAL */
+      .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.4s;
+        z-index: 9999;
+      }
+
+      .modal img {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        animation: zoomIn 0.4s ease;
+      }
+
+      .modal.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .close {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 40px;
+        color: white;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      @keyframes zoomIn {
+        from {
+          transform: scale(0.7);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hearts" id="hearts"></div>
+    <header>
+      <h1>Nuestra Historia ❤️</h1>
+      <p>
+        Una pequeña página solo para ti, porque lo nuestro merece ser recordado
+        de la forma más bonita posible.
+      </p>
+      <button
+        class="btn"
+        onclick="
+          document
+            .getElementById('inicio')
+            .scrollIntoView({ behavior: 'smooth' })
+        "
+      >
+        Comenzar
+      </button>
+    </header>
+
+    <section id="inicio">
+      <h2 class="title">Nuestra Historia</h2>
+      <div class="timeline">
+        <div class="card">
+        <h3>Cómo nos conocimos</h3>
+        <p>
+        Este es uno de mis recuerdos favoritos, porque éramos jóvenes, inocentes y llenos de sueños y esperanzas. 
+        Recuerdo que estabas en matemáticas y que yo, con nervios y emoción, te pedí tu número. 
+        Desde ahí empezamos a hablar, a conocernos… y sin darme cuenta, me enamoré de esa carita hermosa, 
+        llena de inocencia, ternura y dulzura que aún hoy me sigue enamorando cada día más. ❤️
+        </p>
+
+        </div>
+        <div class="card">
+        <h3>Primera cita</h3>
+            <p>
+            Nuestra primera cita fue mucho tiempo después de conocernos, porque siempre tuvimos dificultades para poder salir juntos. 
+            Pero cuando por fin se dio, fue en las empanadas de carne de Palmares.  
+            Sé que no fue la cita más romántica del mundo, pero para mí fue muy especial.  
+
+            <br><br>
+
+            Recuerdo que estaba tan nervioso que hasta me costaba comer de la vergüenza, 
+            pero aun así fue una cita linda, sincera y real… de esas que se quedan en el corazón.
+            </p>
+        </div>
+        <div class="card">
+          <h3>Momentos especiales</h3>
+            <p>
+            Claro que tengo muchísimos momentos hermosos contigo, amor, pero uno de los más especiales fue cuando dormimos juntitos.  
+            Fue algo tan sencillo, pero a la vez tan mágico y único… algo que nunca voy a olvidar.  
+
+            <br><br>
+
+            Despertar a tu lado fue el mejor amanecer de mi vida, y en mi corazón solo existe un deseo:
+            que algún día muy pronto podamos repetirlo, no solo una vez, sino muchas más.
+            </p>
+
+        </div>
+        <div class="card">
+        <h3>Hoy</h3>
+        
+            <p>
+            Primero quiero agradecerle a Dios por todo lo que hemos vivido y por darnos la oportunidad de seguir construyendo nuestro amor cada día.  
+            Tengo muchos sueños para nosotros, y el primero de todos es que sigamos sanando, creciendo y solucionando juntos nuestros problemas, siempre de la mano.
+
+            <br><br>
+
+            Agradezco también porque sé que si hoy seguimos juntos es porque ambos hemos dado lo mejor de nosotros, con amor, paciencia y compromiso.  
+            Estoy seguro de que nos esperan cosas buenas, si Dios lo permite, y muchos momentos hermosos por vivir.
+
+            <br><br>
+
+            Gracias por cada recuerdo, por cada sonrisa y por cada instante compartido.  
+            Nuestro amor es un regalo, y yo quiero seguir cuidándolo todos los días. ❤️
+            </p>
+
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="title">Nuestros Recuerdos</h2>
+
+      <div class="gallery">
+        <div>
+          <img
+            src="imagenes/1.jpeg"
+            onclick="openModal(this.src)"
+          />
+        </div>
+        <div>
+          <img
+            src="imagenes/5.jpeg"
+            onclick="openModal(this.src)"
+          />
+        </div>
+        <div>
+          <img
+            src="imagenes/2.jpeg"
+            onclick="openModal(this.src)"
+          />
+        </div>
+        <div>
+          <img
+            src="imagenes/4.jpeg"
+            onclick="openModal(this.src)"
+          />
+        </div>
+      </div>
+
+      <!-- MODAL -->
+      <div class="modal" id="modal">
+        <span class="close" onclick="closeModal()">×</span>
+        <img id="modalImg" />
+      </div>
+    </section>
+
+    <section>
+      <h2 class="title">Carta para ti 💌</h2>
+      <div class="letter">
+  <p>
+    Gracias por ser mi compañera, mi amiga y mi amor. Cada momento a tu lado es un regalo que atesoro profundamente. 
+    Eres la luz que ilumina mis días y la calma que acompaña mis noches.
+
+    <br><br>
+
+    Te amo con todo mi corazón, hoy y siempre. Gracias por ser tú, por todo lo que compartimos y por todo lo que aún nos espera.
+    Espero que esta pequeña sorpresa te recuerde lo especial que eres para mí, porque para mí lo eres todo.
+
+    <br><br>
+
+    Gracias por estar a mi lado desde el colegio, por crecer conmigo y por construir juntos tantos recuerdos que guardo en mi corazón.
+    Recuerdo cada momento contigo: los felices, los difíciles, y cómo juntos supimos superarlos. 
+    Gracias por ser mi apoyo incondicional, mi fuerza cuando me siento débil y mi paz cuando todo se vuelve confuso.
+
+    <br><br>
+
+    Sé que a veces no soy el mejor expresando lo que siento, pero quiero que sepas que cada día te amo más.
+    Gracias por ser mi novia, mi amiga y mi confidente. No quiero imaginar mi vida sin ti.
+
+    <br><br>
+
+    Te amo con todo mi corazón. No me cansaré de decirte lo importante que eres para mí y lo mucho que significas en mi vida.
+    Ojalá que esta carta te haga sonreír y te recuerde lo profundamente amada que eres.
+
+    <br><br>
+
+    Que Dios nos bendiga siempre y nos permita seguir construyendo juntos este hermoso camino de amor, de compañía y de vida.
+    Porque contigo a mi lado, siento que puedo conquistar el mundo. ❤️
+  </p>
+</div>
+
+
+    <footer>Hecho con muchisimo amor para la secretaria mas hermosa 💖</footer>
+
+    <script>
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 10 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+        document.getElementById("hearts").appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }
+      setInterval(createHeart, 300);
+    </script>
+  </body>
+</html>
